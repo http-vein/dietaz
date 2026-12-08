@@ -258,6 +258,15 @@ select.inp{padding-right:30px;background-image:linear-gradient(45deg,transparent
 .bal:empty{display:none}
 .pp-ex{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px;font-family:var(--f-num)}
 .bal-a{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--muted);margin:-4px 0 0}
+.ac{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:18;list-style:none;margin:0;padding:4px;background:var(--surface-3);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px var(--shadow);max-height:min(300px,46vh);overflow-y:auto;overscroll-behavior:contain}
+.ac li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 10px;border-radius:8px;cursor:pointer}
+.ac li.on,.ac li:hover{background:var(--surface-2)}
+.ac-n{min-width:0}
+.ac-n b{color:var(--accent);font-weight:700}
+.ac-d{font-family:var(--f-num);font-size:12.5px;white-space:nowrap;display:flex;gap:8px;flex:none}
+.ac-v{color:var(--vein)}.ac-a{color:var(--andrus)}
+.ac-t{color:var(--muted);font-family:var(--f-body);font-size:12px}
 .inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
 .inv .uw{width:110px}
 .inv b{font-family:var(--f-num);color:var(--fg);font-size:16px}
@@ -428,11 +437,12 @@ select.inp{padding-right:30px;background-image:linear-gradient(45deg,transparent
         <h2>Crudo → cotto</h2>
         <p class="lead">Pesa tutto da crudo e poi da cotto: per ogni porzione della dieta (che è in grammi crudi) vedi quanto pesare dal cotto.</p>
         <div class="stack">
-          <div class="field"><label for="c-food">Alimento</label><div class="combo"><input id="c-food" class="inp" list="dl-foods" autocomplete="off" placeholder="Scrivi o scegli dall'elenco"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="c-food-s" data-combo="c-food" aria-label="Scegli l'alimento dall'elenco"></select></div></div>
+          <div class="field"><label for="c-food">Alimento</label><div class="combo"><input id="c-food" class="inp ac-in" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Scrivi o scegli dall'elenco"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="c-food-s" data-combo="c-food" aria-label="Scegli l'alimento dall'elenco"></select></div></div>
           <div class="g2">
             <div class="field"><label for="c-crudo">Peso crudo totale</label><div class="uw"><input id="c-crudo" class="inp num" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">g</span></div></div>
             <div class="field"><label for="c-cotto">Peso cotto totale</label><div class="uw"><input id="c-cotto" class="inp num" inputmode="decimal" autocomplete="off" placeholder="da pesare"><span class="u">g</span></div></div>
           </div>
+          <p class="hint" id="c-crudo-h" hidden></p>
           <div class="field" id="c-resa-f"><label for="c-resa">Cotto non ancora pesato? Resa indicativa (tabella INRAN)</label><select id="c-resa" class="inp"></select></div>
         </div>
         <div class="scale" id="c-scale" aria-live="polite"></div>
@@ -507,7 +517,7 @@ select.inp{padding-right:30px;background-image:linear-gradient(45deg,transparent
     <section id="v-spesa" class="view" aria-label="Lista della spesa" hidden>
       <div class="vh"><h1>Spesa</h1><p class="vh-s" id="sp-sub"></p></div>
       <form class="card stack" id="sp-form" autocomplete="off">
-        <div class="field"><label for="sp-nome">Cosa serve</label><div class="combo"><input id="sp-nome" class="inp" list="dl-foods" placeholder="Scrivi o scegli dall'elenco" enterkeyhint="done"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="sp-nome-s" data-combo="sp-nome" aria-label="Scegli dall'elenco"></select></div></div>
+        <div class="field"><label for="sp-nome">Cosa serve</label><div class="combo"><input id="sp-nome" class="inp ac-in" data-ac="spesa" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Scrivi o scegli dall'elenco" enterkeyhint="done"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="sp-nome-s" data-combo="sp-nome" aria-label="Scegli dall'elenco"></select></div></div>
         <div class="sp-q2">
           <div class="field"><label for="sp-qta">Quantità</label><input id="sp-qta" class="inp num" inputmode="decimal" placeholder="Es. 1,5"></div>
           <div class="field"><label for="sp-unita">Unità</label><select id="sp-unita" class="inp"><option value="">—</option><option>g</option><option>kg</option><option>pz</option><option>conf</option><option>L</option><option>mL</option></select></div>
@@ -844,8 +854,75 @@ document.addEventListener('change',e=>{
   const sel=e.target;if(!sel.classList||!sel.classList.contains('combo-s'))return;
   const v=sel.value;sel.value='';if(!v)return;
   const inp=document.getElementById(sel.dataset.combo);if(!inp)return;
+  pickFood(inp,v);
+});
+// Suggerimenti mentre scrivi: elenco sotto il campo con i cibi che corrispondono
+let SUG=null,FOOD_PICKED=false;
+function sugList(spesa){
+  if(!SUG){
+    const m=new Map();
+    FOODIDX.forEach(f=>{if(f.n==='Sale')return;const k=gkeyF(f.n);if(!m.has(k))m.set(k,{names:new Set(),who:new Set()});const e=m.get(k);e.names.add(f.n);e.who.add(f.who)});
+    const diet=[];m.forEach(e=>{const n=Array.from(e.names).sort((x,y)=>x.length-y.length)[0];diet.push({n:n,key:norm(n),kind:'diet'})});
+    const extra=FRUITS.filter(f=>f.v).map(f=>({n:f.n,key:norm(f.n),kind:'Frutta'})).concat(['Uova','Verdura','Marmellata','Olive verdi','Olive nere'].map(n=>({n:n,key:norm(n),kind:'Altro'})));
+    SUG={diet:diet,spesa:diet.concat(extra)};
+  }
+  return spesa?SUG.spesa:SUG.diet;
+}
+function sugFind(list,q){
+  const nq=norm(q).trim();if(!nq)return [];
+  const toks=nq.split(/[^a-z0-9%']+/).filter(Boolean);
+  const tokOk=(k,t)=>k.includes(t)||(t.length>=4&&/[aeio]$/.test(t)&&new RegExp('(^|[^a-z0-9])'+t.slice(0,-1).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[aeio]').test(k));
+  const out=[];
+  list.forEach(it=>{
+    if(!toks.every(t=>tokOk(it.key,t)))return;
+    const sc=it.key.startsWith(nq)?0:(new RegExp('(^|[^a-z0-9])'+toks[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(it.key)?1:2);
+    out.push({it:it,sc:sc});
+  });
+  return out.sort((a,b)=>a.sc-b.sc||a.it.n.localeCompare(b.it.n,'it')).slice(0,8).map(x=>x.it);
+}
+function acClose(inp){const ul=inp&&inp.parentNode&&inp.parentNode.querySelector('.ac');if(ul)ul.remove();if(inp)inp.setAttribute('aria-expanded','false')}
+function acRender(inp){
+  const spesa=inp.dataset.ac==='spesa';const v=inp.value;
+  const res=inp._acPicked===v?[]:sugFind(sugList(spesa),v);
+  if(!res.length||(res.length===1&&norm(res[0].n)===norm(v).trim())){acClose(inp);return}
+  let ul=inp.parentNode.querySelector('.ac');
+  if(!ul){ul=document.createElement('ul');ul.className='ac';ul.setAttribute('role','listbox');ul.id=inp.id+'-ac';inp.parentNode.appendChild(ul);inp.setAttribute('aria-controls',ul.id)}
+  const nq=norm(v).trim();
+  ul.innerHTML=res.map((it,i)=>{
+    let d='';
+    if(it.kind==='diet'){
+      const dv=chipsFor(it.n,'vein'),da=chipsFor(it.n,'andrus');
+      d=(dv.length?'<span class="ac-v">V '+dv.map(f=>fmt(f.g,1)).join('/')+'</span>':'')+(da.length?'<span class="ac-a">A '+da.map(f=>fmt(f.g,1)).join('/')+'</span>':'');
+    }else d='<span class="ac-t">'+esc(it.kind)+'</span>';
+    return '<li role="option" id="'+inp.id+'-ac-'+i+'" data-v="'+esc(it.n)+'"'+(i===0?' class="on" aria-selected="true"':'')+'><span class="ac-n">'+hl(it.n,norm(it.n).includes(nq)?nq:'')+'</span><span class="ac-d">'+d+'</span></li>';
+  }).join('');
+  inp.setAttribute('aria-expanded','true');
+  // tiene l'elenco visibile sopra la tastiera e la barra in basso
+  requestAnimationFrame(()=>{
+    const vv=window.visualViewport;const vh=(vv?vv.height:innerHeight)-(($('.tabs')||{}).offsetHeight||0);
+    const r=ul.getBoundingClientRect(),ir=inp.getBoundingClientRect(),top=(($('.top')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom)+8;
+    if(r.bottom>vh){const dy=Math.min(r.bottom-vh+8,ir.top-top);if(dy>0)window.scrollBy({top:dy,behavior:'smooth'})}
+  });
+}
+function pickFood(inp,v){
+  inp._acPicked=v;
+  if(inp.id==='c-food')FOOD_PICKED=true;
   inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));
-  if(inp.id==='sp-nome')$('#sp-qta').focus();
+  acClose(inp);
+  if(inp.id==='sp-nome')$('#sp-qta').focus();else inp.blur();
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('ac-in')){if(t._acPicked!==t.value)t._acPicked=null;acRender(t)}});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.classList&&t.classList.contains('ac-in')&&t.value)acRender(t)});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.classList&&t.classList.contains('ac-in'))setTimeout(()=>{if(document.activeElement!==t)acClose(t)},220)});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.ac'))e.preventDefault()});
+document.addEventListener('click',e=>{const li=e.target.closest('.ac li');if(!li)return;const inp=li.closest('.combo').querySelector('.ac-in');if(inp)pickFood(inp,li.dataset.v)});
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(!t.classList||!t.classList.contains('ac-in'))return;
+  const ul=t.parentNode.querySelector('.ac');if(!ul)return;
+  const items=Array.from(ul.children);let i=items.findIndex(li=>li.classList.contains('on'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=e.key==='ArrowDown'?Math.min(items.length-1,i+1):Math.max(0,i-1);items.forEach((li,k)=>{li.classList.toggle('on',k===i);li.setAttribute('aria-selected',String(k===i))});items[i].scrollIntoView({block:'nearest'});t.setAttribute('aria-activedescendant',items[i].id)}
+  else if(e.key==='Enter'&&i>=0){e.preventDefault();pickFood(t,items[i].dataset.v)}
+  else if(e.key==='Escape'){acClose(t)}
 });
 
 const STOPW=['di','del','della','al','all','alla','con','in'];
@@ -1028,7 +1105,7 @@ function shiftDay(delta){
 }
 
 /* ---------- CALCOLI: crudo → cotto ---------- */
-const CDEF={food:'',crudo:'',cotto:'',resa:'',resaManual:false,v:{g:'',n:''},a:{g:'',n:''},inv:''};
+const CDEF={food:'',crudo:'',crudoAuto:false,cotto:'',resa:'',resaManual:false,v:{g:'',n:''},a:{g:'',n:''},inv:''};
 let C=Object.assign(clone(CDEF),{food:'Riso bianco',crudo:'500',resa:'riso',v:{g:'80',n:'2'},a:{g:'150',n:'2'}},lsGet('va-calc',{}));
 C.v=Object.assign({g:'',n:''},C.v);C.a=Object.assign({g:'',n:''},C.a);
 $('#c-resa').innerHTML='<option value="">Nessuna: uso il peso cotto</option>'+RESE.map(r=>'<option value="'+r.id+'">'+esc(r.n)+' · ×'+fmt(r.f,2)+'</option>').join('');
@@ -1041,7 +1118,14 @@ function calcFactor(){
 function initCalc(){
   $('#c-food').value=C.food;$('#c-crudo').value=C.crudo;$('#c-cotto').value=C.cotto;$('#c-resa').value=C.resa;
   $('#c-vg').value=C.v.g;$('#c-vn').value=C.v.n;$('#c-ag').value=C.a.g;$('#c-an').value=C.a.n;$('#c-inv').value=C.inv;
-  renderCalcChips();autoDose('load');calcUpdate();
+  renderCalcChips();autoDose('load');autoCrudo();calcUpdate();
+}
+// Peso crudo totale = somma delle porzioni (Vein + Andrus, per il numero di porzioni) finché non scrivete un peso vostro
+function autoCrudo(){
+  if(num(C.crudo)>0&&!C.crudoAuto)return;
+  const t=[C.v,C.a].reduce((a,p)=>a+(num(p.g)>0?num(p.g)*(num(p.n)>0?num(p.n):1):0),0);
+  if(t>0){C.crudo=String(Math.round(t));C.crudoAuto=true}else if(C.crudoAuto){C.crudo=''}
+  $('#c-crudo').value=C.crudo;
 }
 const RESA_Q={riso:'riso bianco',parboiled:'riso',integrale:'riso integrale',pasta:'pasta',uovo:"pasta all'uovo",ceci:'legumi',fagioli:'legumi',lenticchie:'legumi',pollo:'pollo',tacchino:'tacchino',merluzzo:'pesce bianco'};
 const calcQ=()=>(C.food||'').trim()||RESA_Q[C.resa]||'';
@@ -1076,6 +1160,12 @@ function calcUpdate(){
   const crudo=num(C.crudo);const r=calcFactor();const f=r.f;
   $('#c-resa-f').hidden=num(C.cotto)>0;
   markChips();
+  const ch=$('#c-crudo-h');
+  if(C.crudoAuto&&crudo>0){
+    const part=(p,who)=>num(p.g)>0?who+' '+(num(p.n)>1?fmt(num(p.n))+' × ':'')+fmt(num(p.g),1)+' g':'';
+    const parts=[part(C.v,'Vein'),part(C.a,'Andrus')].filter(Boolean);
+    ch.textContent='Peso crudo = le vostre porzioni ('+parts.join(' + ')+'). Se pesate un\'altra quantità, scrivetela.';ch.hidden=false;
+  }else{ch.hidden=true;ch.textContent=''}
   const sc=$('#c-scale');
   if(f){
     let right='100 g crudi<br>= <b>'+fmt(100*f)+' g</b> cotti';
@@ -1113,10 +1203,20 @@ function calcUpdate(){
   lsSet('va-calc',C);
 }
 function bindC(id,set){$('#'+id).addEventListener('input',e=>{set(e.target.value);calcUpdate()})}
-bindC('c-food',v=>{C.food=v;if(!C.resaManual){C.resa=matchResa(v);$('#c-resa').value=C.resa}renderCalcChips();autoDose('change')});
-bindC('c-crudo',v=>{C.crudo=v});bindC('c-cotto',v=>{C.cotto=v});
-bindC('c-vg',v=>{C.v.g=v});bindC('c-vn',v=>{C.v.n=v});bindC('c-ag',v=>{C.a.g=v});bindC('c-an',v=>{C.a.n=v});bindC('c-inv',v=>{C.inv=v});
-$('#c-resa').addEventListener('change',e=>{C.resa=e.target.value;C.resaManual=true;renderCalcChips();autoDose('change');calcUpdate()});
+bindC('c-food',v=>{
+  const prev=C.food||'';C.food=v;
+  const picked=FOOD_PICKED;FOOD_PICKED=false;
+  const isNew=picked&&norm(prev).trim()!==norm(v).trim();
+  if(isNew)C.resaManual=false;
+  if(!C.resaManual){C.resa=matchResa(v);$('#c-resa').value=C.resa}
+  renderCalcChips();autoDose('change');
+  // cibo nuovo scelto dall'elenco: il peso crudo diventa la somma delle porzioni; il cotto di un altro cibo non vale più
+  if(isNew){C.crudoAuto=true;if(prev.trim()&&num(C.cotto)){C.cotto='';$('#c-cotto').value=''}}
+  autoCrudo();
+});
+bindC('c-crudo',v=>{C.crudo=v;C.crudoAuto=false});bindC('c-cotto',v=>{C.cotto=v});
+bindC('c-vg',v=>{C.v.g=v;autoCrudo()});bindC('c-vn',v=>{C.v.n=v;autoCrudo()});bindC('c-ag',v=>{C.a.g=v;autoCrudo()});bindC('c-an',v=>{C.a.n=v;autoCrudo()});bindC('c-inv',v=>{C.inv=v});
+$('#c-resa').addEventListener('change',e=>{C.resa=e.target.value;C.resaManual=true;renderCalcChips();autoDose('change');autoCrudo();calcUpdate()});
 const busy=new Set();
 async function lockRun(id,fn){if(busy.has(id))return;busy.add(id);try{await fn()}finally{busy.delete(id)}}
 
@@ -1131,7 +1231,7 @@ function totText(r){
 function renderTot(){
   $('#t-rows').innerHTML=T.map((r,i)=>{
     const side=(x,who)=>'<div class="tp '+who+'"><span class="tp-n">'+NAME[who]+'</span><div class="uw"><input id="t-'+x+'g-'+i+'" class="inp num" inputmode="decimal" autocomplete="off" value="'+esc(r[x].g)+'" data-tf="'+x+'g" data-row="'+i+'" aria-label="Grammi a porzione per '+NAME[who]+'"><span class="u">g</span></div><span class="x">×</span><input id="t-'+x+'n-'+i+'" class="inp num" inputmode="numeric" autocomplete="off" value="'+esc(r[x].n)+'" data-tf="'+x+'n" data-row="'+i+'" aria-label="Numero di porzioni per '+NAME[who]+'"><div class="chips" id="t-'+x+'c-'+i+'">'+chipsHTML(r.food,who,'tot-chip',i)+'</div></div>';
-    return '<div class="tr"><div class="tr-top"><div class="combo"><input id="t-food-'+i+'" class="inp" list="dl-foods" autocomplete="off" value="'+esc(r.food)+'" placeholder="Alimento" data-tf="food" data-row="'+i+'" aria-label="Alimento"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="t-food-s-'+i+'" data-combo="t-food-'+i+'" aria-label="Scegli l\'alimento dall\'elenco">'+FOOD_OPTS+'</select></div><button type="button" class="icon" data-act="tot-del" data-row="'+i+'" aria-label="Rimuovi riga">'+IC.x+'</button></div>'+side('v','vein')+side('a','andrus')+'<div class="tr-out"><span class="tr-tot" id="t-out-'+i+'">'+totText(r)+'</span><div class="tr-act"><button type="button" class="btn sm" data-act="tot-spesa" data-row="'+i+'">+ Spesa</button><button type="button" class="btn sm" data-act="tot-calc" data-row="'+i+'">Crudo → cotto</button></div></div></div>';
+    return '<div class="tr"><div class="tr-top"><div class="combo"><input id="t-food-'+i+'" class="inp ac-in" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" value="'+esc(r.food)+'" placeholder="Alimento" data-tf="food" data-row="'+i+'" aria-label="Alimento"><span class="combo-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><select class="combo-s" id="t-food-s-'+i+'" data-combo="t-food-'+i+'" aria-label="Scegli l\'alimento dall\'elenco">'+FOOD_OPTS+'</select></div><button type="button" class="icon" data-act="tot-del" data-row="'+i+'" aria-label="Rimuovi riga">'+IC.x+'</button></div>'+side('v','vein')+side('a','andrus')+'<div class="tr-out"><span class="tr-tot" id="t-out-'+i+'">'+totText(r)+'</span><div class="tr-act"><button type="button" class="btn sm" data-act="tot-spesa" data-row="'+i+'">+ Spesa</button><button type="button" class="btn sm" data-act="tot-calc" data-row="'+i+'">Crudo → cotto</button></div></div></div>';
   }).join('');
 }
 $('#t-rows').addEventListener('input',e=>{
@@ -1626,7 +1726,7 @@ document.addEventListener('click',async e=>{
     case 'day-today':S.dayIdx=todayIdx();renderDieta(true);break;
     case 'q-clear':S.q='';dsearch.value='';renderDieta();dsearch.focus();break;
     case 'add-spesa':await addSpesa(b.dataset.name,'','','',b.dataset.per||S.person);break;
-    case 'c-chip':{const x=b.dataset.who==='vein'?'v':'a';C[x].g=b.dataset.g;$('#c-'+x+'g').value=C[x].g;calcUpdate();break}
+    case 'c-chip':{const x=b.dataset.who==='vein'?'v':'a';C[x].g=b.dataset.g;$('#c-'+x+'g').value=C[x].g;autoCrudo();calcUpdate();break}
     case 'c-split':{const k=b.dataset.k;C.v.n=k;C.a.n=k;$('#c-vn').value=k;$('#c-an').value=k;calcUpdate();break}
     case 'c-fill':{const x=b.dataset.x;C[x].n=b.dataset.k;$('#c-'+x+'n').value=b.dataset.k;calcUpdate();break}
     case 'save-scorta':await saveScortaFromCalc();break;
@@ -1635,7 +1735,7 @@ document.addEventListener('click',async e=>{
     case 'tot-del':{const i=+b.dataset.row;T.splice(i,1);if(!T.length)T.push({food:'',v:{g:'',n:''},a:{g:'',n:''}});lsSet('va-tot',T);renderTot();break}
     case 'tot-chip':{const i=+b.dataset.row,x=b.dataset.who==='vein'?'v':'a';if(!T[i])break;T[i][x].g=b.dataset.g;if(!num(T[i][x].n))T[i][x].n='1';$('#t-'+x+'g-'+i).value=T[i][x].g;$('#t-'+x+'n-'+i).value=T[i][x].n;$('#t-out-'+i).innerHTML=totText(T[i]);lsSet('va-tot',T);break}
     case 'tot-spesa':{const r=T[+b.dataset.row];if(!r)break;const t=rowTotal(r);if(!r.food.trim()){toast('Scrivi prima l\'alimento');break}await addSpesa(r.food,t>=1000?fmt(t/1000,2):(t>0?fmt(t):''),t>=1000?'kg':(t>0?'g':''),'Totale per Vein e Andrus','entrambi');break}
-    case 'tot-calc':{const r=T[+b.dataset.row];if(!r)break;C=Object.assign(clone(CDEF),{food:r.food,crudo:rowTotal(r)>0?String(Math.round(rowTotal(r))):'',resa:matchResa(r.food),v:{g:r.v.g,n:r.v.n},a:{g:r.a.g,n:r.a.n}});initCalc();$('#cc').scrollIntoView({behavior:'smooth',block:'start'});break}
+    case 'tot-calc':{const r=T[+b.dataset.row];if(!r)break;C=Object.assign(clone(CDEF),{food:r.food,crudo:rowTotal(r)>0?String(Math.round(rowTotal(r))):'',crudoAuto:rowTotal(r)>0,resa:matchResa(r.food),v:{g:r.v.g,n:r.v.n},a:{g:r.a.g,n:r.a.n}});initCalc();$('#cc').scrollIntoView({behavior:'smooth',block:'start'});break}
     case 'take':await lockRun(id,()=>takePortion(id,b.dataset.who));break;
     case 'sc-sub':await lockRun(id,()=>subGrams(id));break;
     case 'sc-undo':await lockRun(id,()=>undoLast(id));break;
