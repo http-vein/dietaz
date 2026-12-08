@@ -23,16 +23,18 @@ img{max-width:100%}
 /* Layout: app a colonna unica (max 760px) — testata fissa con scelta Vein/Andrus, cinque viste a schede, barra di navigazione in basso. Tema scuro scelto dagli utenti. */
 :root{
   color-scheme: dark;
-  --bg:#0f1114;
-  --surface:#15191e;
-  --surface-2:#1b2026;
-  --surface-3:#252b33;
-  --line:#2c333c;
-  --line-soft:#20262d;
-  --fg:#e9edf1;
-  --muted:#9ba4ae;
-  --faint:#6c7580;
-  --nav-bg:rgba(17,20,24,.94);
+  --bg:#0b0d10;
+  --surface:#14171c;
+  --surface-2:#1a1e24;
+  --surface-3:#232930;
+  --line:#2b313a;
+  --line-soft:#1f242b;
+  --fg:#edf0f4;
+  --muted:#a3abb5;
+  --faint:#7d8692;
+  --hi:rgba(255,255,255,.035);
+  --nav-bg:rgba(13,15,19,.88);
+  --top-bg:rgba(11,13,16,.82);
   --shadow:rgba(0,0,0,.45);
   --bar:#cfd6dd;
   --vein:#b896ff;
@@ -53,7 +55,7 @@ img{max-width:100%}
   --f-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
   --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-num:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r:16px;
+  --r:18px;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -403,6 +405,98 @@ select.inp{padding-right:30px;background-image:linear-gradient(45deg,transparent
 .fade{animation:fade .22s ease}
 @keyframes fade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+
+/* ---------- Rifinitura grafica ---------- */
+#app{--glow:rgba(184,150,255,.13)}
+#app[data-person="andrus"]{--glow:rgba(92,210,156,.10)}
+#app::before{content:"";position:fixed;left:0;right:0;top:0;height:380px;background:radial-gradient(110% 100% at 50% -10%,var(--glow),transparent 70%);pointer-events:none;z-index:0}
+main.wrap{position:relative;z-index:1}
+::selection{background:var(--accent-soft);color:var(--fg)}
+.top{background:var(--top-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line-soft)}
+body::before{background:var(--top-bg)}
+.brand{font-size:22px}
+.who{background:var(--surface);border-color:var(--line-soft)}
+
+/* schede: stesso raggio, bordo sottile, luce in alto */
+.card,.meal,.sum,.fold,.sc,.res,.fr,.empty,.sp{border-radius:var(--r);border-color:var(--line-soft);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px rgba(0,0,0,.3)}
+.sp,.res,.fr{border-radius:16px}
+.empty{border-style:dashed;border-color:var(--line);box-shadow:none}
+.vh h1{font-size:32px}
+
+/* giorno */
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:0 0 3px}
+.dayhead.single h2{font-size:30px}
+.dayhead h2{font-size:25px}
+.day{border-radius:14px;background:var(--surface);border-color:var(--line-soft)}
+.day.on{box-shadow:0 8px 20px -10px var(--accent)}
+.arrow{border-color:var(--line-soft)}
+
+/* riepilogo calorie */
+.sum{padding:16px 18px;gap:20px;background:linear-gradient(160deg,var(--surface-2),var(--surface) 60%)}
+.kcal-n{font-size:38px}
+.mac-bar{height:7px;margin-bottom:11px}
+.mac-l{gap:10px}
+.mac-l dd{font-size:16px}
+.mac-l dd small{display:block;margin-top:1px;font-size:11px;color:var(--faint)}
+.avg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);margin-top:-2px;font-size:12px}
+.avg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.avg b{color:var(--fg);font-weight:600}
+.avg i{display:inline-block;width:7px;height:7px;border-radius:2px}
+
+/* pasti */
+.meal{padding:16px 16px 4px}
+.meal-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 12px;padding-bottom:12px;flex-wrap:nowrap}
+.meal-t{min-width:0}
+.meal-h h3{font-size:21px;line-height:1.15}
+.meal-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.meal-k{font-family:var(--f-num);font-size:12px;color:var(--muted);white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.meal-k b{color:var(--fg);font-weight:600;font-size:13.5px}
+.meal-m{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-family:var(--f-num);font-size:12px;color:var(--muted);white-space:normal}
+.meal-m span{display:inline-flex;align-items:center;gap:6px}
+.meal-m i{display:inline-block;width:7px;height:7px;border-radius:2px}
+.meal-info{border:1px solid rgba(240,182,90,.18)}
+.grp{padding:11px 0}
+.mk{color:var(--accent);opacity:.6}
+.qty{font-size:15px}
+.qu{font-family:var(--f-body);font-size:.8em;font-weight:500;opacity:.75}
+.it-note{color:var(--faint)}
+.tag{border-radius:6px}
+
+/* campi e bottoni */
+.inp{background:var(--bg);border-color:var(--line)}
+.search input{background:var(--surface);border-color:var(--line-soft)}
+.btn{border-radius:12px;border-color:var(--line)}
+.btn.pri{box-shadow:0 8px 20px -10px var(--accent)}
+.btn.v{box-shadow:0 6px 16px -10px var(--vein)}
+.btn.a{box-shadow:0 6px 16px -10px var(--andrus)}
+.icon{border-color:var(--line-soft);background:var(--surface-2)}
+
+/* crudo / cotto */
+.scale{background:linear-gradient(180deg,var(--surface-2),var(--bg));border-color:var(--line-soft);border-radius:16px}
+.scale-f{font-size:36px}
+.scale-r{font-size:12.5px;line-height:1.6}
+.scale-s{display:block;color:var(--faint);white-space:nowrap}
+.pp{border-radius:16px}
+.bal{border-radius:12px}
+
+/* scorte */
+.sc-big{font-size:42px}
+.sc-bar{height:7px}
+.sc-bar i{background:linear-gradient(90deg,var(--vein),var(--andrus))}
+.pr{border-radius:14px;padding:11px 12px}
+
+/* frutta */
+.fr{padding:14px}
+.dose > div{border-radius:10px}
+.sea{background:var(--surface);border-color:var(--line-soft)}
+
+/* barra in basso: sezione attiva con pillola */
+.tab{gap:4px;padding:8px 0 9px;color:var(--faint);transition:color .15s}
+.tab svg{width:22px;height:22px;padding:4px 16px;border-radius:999px;box-sizing:content-box;transition:background .2s}
+.tab[aria-current="page"] svg{background:var(--accent-soft)}
+.tab .cnt{top:3px;left:calc(50% + 12px);box-shadow:0 0 0 2px var(--bg)}
+.toast{border-radius:12px}
+@media (prefers-reduced-motion:reduce){.tab,.tab svg{transition:none}}
 </style>
 </head>
 <body>
@@ -974,7 +1068,7 @@ function hl(text,nq){
   if(i<0||!nq)return esc(text);
   return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+nq.length))+'</mark>'+esc(text.slice(i+nq.length));
 }
-function qtyOf(o){return o.g!=null?fmt(o.g,1)+' g':esc(o.d||'')}
+function qtyOf(o){return o.g!=null?fmt(o.g,1)+'<span class="qu"> g</span>':esc(o.d||'')}
 function optInner(o){
   let h='<span class="n">'+esc(o.n)+'</span>';
   if(o.f)h+='<span class="tag tag-f">'+esc(o.f)+'</span>';
@@ -985,8 +1079,8 @@ function optInner(o){
   return h;
 }
 function mealHTML(m){
-  let h='<section class="meal"><header class="meal-h"><h3>'+esc(m.t)+(m.sub?'<small>'+esc(m.sub)+'</small>':'')+'</h3>';
-  h+='<span class="meal-m">C '+m.m[0]+' · P '+m.m[1]+' · G '+m.m[2]+' · <b>'+fmt(m.m[3])+' kcal</b></span></header>';
+  let h='<section class="meal"><header class="meal-h"><div class="meal-t"><h3>'+esc(m.t)+'</h3>'+(m.sub?'<span class="meal-sub">'+esc(m.sub)+'</span>':'')+'</div>';
+  h+='<span class="meal-k"><b>'+fmt(m.m[3])+'</b> kcal</span><p class="meal-m"><span><i class="dot-c"></i>C '+m.m[0]+'</span><span><i class="dot-p"></i>P '+m.m[1]+'</span><span><i class="dot-f"></i>G '+m.m[2]+'</span></p></header>';
   if(m.info)h+='<p class="meal-info">'+esc(m.info)+'</p>';
   h+='<ul class="grps">';
   m.g.forEach((grp,gi)=>{
@@ -1004,7 +1098,7 @@ function mealHTML(m){
 function sumHTML(p,plan){
   const m=plan.macro;const kc=[m[0]*4,m[1]*4,m[2]*9];
   const gk=p==='vein'?DIET.vein.gkg:null;
-  const lab=(cls,t,v,i)=>'<div><dt><i class="dot-'+cls+'"></i>'+t+'</dt><dd>'+v+' g'+(gk?' <small>'+gk[i]+' g/kg</small>':'')+'</dd></div>';
+  const lab=(cls,t,v,i)=>'<div><dt><i class="dot-'+cls+'"></i>'+t+'</dt><dd>'+v+'<span class="qu"> g</span>'+(gk?'<small>'+gk[i]+' g/kg</small>':'')+'</dd></div>';
   return '<div class="sum"><div><span class="kcal-n">'+fmt(m[3])+'</span><span class="kcal-u">kcal al giorno</span></div><div><div class="mac-bar" aria-hidden="true"><i class="c" style="flex:'+kc[0]+'"></i><i class="p" style="flex:'+kc[1]+'"></i><i class="f" style="flex:'+kc[2]+'"></i></div><dl class="mac-l">'+lab('c','Carboidrati',m[0],0)+lab('p','Proteine',m[1],1)+lab('f','Grassi',m[2],2)+'</dl></div></div>';
 }
 function suppHTML(P){
@@ -1025,7 +1119,7 @@ function dayHeadHTML(p,k,plan){
   const t=todayIdx();
   if(p==='vein'){
     const d=new Date();
-    return '<div class="dayhead single"><div><h2>Ogni giorno <span>· '+WDL[t].toLowerCase()+' '+d.getDate()+' '+MOL[d.getMonth()]+'</span></h2><div class="meta"><span class="pill">Piano unico, uguale tutti i giorni</span></div></div></div>';
+    return '<div class="dayhead single"><div><p class="eyebrow">'+WDL[t]+' '+d.getDate()+' '+MOL[d.getMonth()]+'</p><h2>Ogni giorno</h2><div class="meta"><span class="pill">Piano unico, uguale tutti i giorni</span></div></div></div>';
   }
   const d=weekDate(S.dayIdx);const isT=S.dayIdx===t;
   return '<div class="dayhead"><button type="button" class="arrow" data-act="day-prev" aria-label="Giorno precedente">'+IC.left+'</button><div><h2>'+WDL[S.dayIdx]+' <span>'+d.getDate()+' '+MO[d.getMonth()]+'</span></h2><div class="meta"><span class="pill">Giorno '+k+' · '+esc(plan.label)+'</span>'+(isT?'<span class="pill plain">Oggi</span>':'<button type="button" class="pill plain btnlike" data-act="day-today">Torna a oggi</button>')+'</div></div><button type="button" class="arrow" data-act="day-next" aria-label="Giorno successivo">'+IC.right+'</button></div>';
@@ -1041,7 +1135,7 @@ function renderDieta(anim){
   if(multi)days.innerHTML=daysHTML();
   const k=P.week[S.dayIdx],plan=P.plans[k];
   let h=dayHeadHTML(p,k,plan)+sumHTML(p,plan);
-  if(p==='andrus')h+='<p class="avg">Media settimana '+fmt(P.avg[3])+' kcal · C '+P.avg[0]+' · P '+P.avg[1]+' · G '+P.avg[2]+' g</p>';
+  if(p==='andrus')h+='<p class="avg"><span>Media settimana <b>'+fmt(P.avg[3])+'</b> kcal</span><span><i class="dot-c"></i>C '+P.avg[0]+' g</span><span><i class="dot-p"></i>P '+P.avg[1]+' g</span><span><i class="dot-f"></i>G '+P.avg[2]+' g</span></p>';
   h+=plan.meals.map(mealHTML).join('')+suppHTML(P);
   if(P.notes)h+=notesHTML(P);
   const body=$('#d-body');
@@ -1170,7 +1264,7 @@ function calcUpdate(){
   if(f){
     let right='100 g crudi<br>= <b>'+fmt(100*f)+' g</b> cotti';
     if(r.est&&crudo>0)right+='<br>'+fmt(crudo)+' g → circa <b>'+fmt(crudo*f)+' g</b>';
-    if(!r.est)right+='<br>dai tuoi pesi: '+fmt(crudo)+' → '+fmt(num(C.cotto))+' g';
+    if(!r.est)right+='<span class="scale-s">dai tuoi pesi</span><span class="scale-s">'+fmt(crudo)+' → '+fmt(num(C.cotto))+' g</span>';
     sc.innerHTML='<div><span class="scale-l">Fattore'+(r.est?'<em>stima</em>':'')+'</span><span class="scale-f">×'+fmt(f,2)+'</span></div><div class="scale-r">'+right+'</div>';
   }else{
     sc.innerHTML='<div><span class="scale-l">Fattore</span><span class="scale-f dim">×–</span></div><div class="scale-r">Inserisci peso crudo e cotto<br>o scegli una resa indicativa</div>';
@@ -1180,7 +1274,7 @@ function calcUpdate(){
     const g=num(C[x].g);const out=$('#c-'+x+'out');
     if(g>0&&P&&P.p.cnt[w]!=null){
       const c=P.p.cnt[w],q=P.p.quota[w];const per=c>0?Math.round(q/c):0;const ex=per-P.base[w];
-      out.innerHTML=fmt(per)+' g'+(c>0&&Math.abs(ex)>=1?'<span class="pp-ex">'+(ex>0?'+':'−')+fmt(Math.abs(ex))+' g</span>':'')+'<small>cotti a porzione · '+c+' porz. = '+fmt(Math.round(q))+' g'+(Math.abs(ex)>=1?' · dose '+fmt(P.base[w])+' g':'')+'</small>';
+      out.innerHTML=fmt(per)+'<span class="qu"> g</span>'+(c>0&&Math.abs(ex)>=1?'<span class="pp-ex">'+(ex>0?'+':'−')+fmt(Math.abs(ex))+' g</span>':'')+'<small>cotti a porzione · '+c+' porz. = '+fmt(Math.round(q))+' g'+(Math.abs(ex)>=1?' · dose '+fmt(P.base[w])+' g':'')+'</small>';
     }
     else if(g>0&&f){out.innerHTML=fmt(Math.round(g*f))+' g<small>cotti a porzione · scrivi il peso crudo totale</small>'}
     else if(g>0){out.innerHTML='<small>Serve il fattore per il peso da cotto</small>'}
@@ -1659,7 +1753,7 @@ function renderFrutta(){
     const inMix=S.mix.includes(f.id);
     let h='<article class="fr '+(f.diet?'is-diet':'is-add')+'"><div class="fr-a"><h3>'+esc(f.n)+'</h3><span class="badge '+(f.diet?'diet':'add')+'">'+(f.diet?'Dalla dieta':'Aggiunta')+'</span>'+(f.tag?'<span class="badge x">'+esc(f.tag)+'</span>':'')+(when?'<p class="fr-when">'+esc(when)+'</p>':'')+(f.v?'<button type="button" class="fr-mix" data-act="mix" data-id="'+f.id+'" aria-pressed="'+inMix+'">'+(inMix?'Nel mix':'+ Mix')+'</button>':'')+'</div>';
     if(f.v){
-      const d=(k,w,o)=>'<div class="'+k+(S.person===w?' me':'')+'"><dt>'+NAME[w]+'</dt><dd><b>'+fmt(o.g)+' g</b>'+(o.u?'<span>'+esc(o.u)+'</span>':'')+'</dd></div>';
+      const d=(k,w,o)=>'<div class="'+k+(S.person===w?' me':'')+'"><dt>'+NAME[w]+'</dt><dd><b>'+fmt(o.g)+'<span class="qu"> g</span></b>'+(o.u?'<span>'+esc(o.u)+'</span>':'')+'</dd></div>';
       h+='<dl class="dose">'+d('dv','vein',f.v)+d('da','andrus',f.a)+'</dl>';
     }else h+='<p class="fr-spec">'+esc(f.spec)+'</p>';
     const notes=[];
